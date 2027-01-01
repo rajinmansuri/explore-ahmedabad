@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amdavad Diaries • Render benchmark</title>
+  <style>
+    body {
+      background: #122322;
+      color: #f5ebd4;
+      font: 16px/1.5 system-ui;
+      margin: 2rem;
+    }
+    a {
+      color: #ffcb79;
+      margin-right: 1em;
+    }
+    canvas {
+      display: block;
+      width: 960px;
+      height: 540px;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+  </style>
+  <h1>Amdavad Diaries</h1>
+  <a href="?v=7">Test V7</a
+  ><a href="?v=8">Test V8</a>
+  <a href="?v=8&camera=cockpit">Test V8 cockpit</a>
+  <p>
+    Low quality at 960 × 540. Five warm-up frames and 60 samples. Keep this tab
+    in front.
+  </p>
+  <canvas width="960" height="540"></canvas>
+  <p>© <a href="../../dist/MAP-LICENSE.txt">OpenStreetMap contributors</a></p>
+  <pre>Preparing the district…</pre>
+  <script type="module">
+    import { browser } from "./bench.mjs";
+    const output = document.querySelector("pre");
+    const version =
+      new URL(location.href).searchParams.get("v") === "7" ? 7 : 8;
+    try {
+      output.textContent = JSON.stringify(
+        await browser(document.querySelector("canvas"), version),
+        null,
+        2,
+      );
+    } catch (e) {
+      output.textContent = e.message;
+      throw e;
+    }
+  </script>
+</html>

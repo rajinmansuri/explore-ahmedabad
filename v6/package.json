@@ -1,0 +1,16 @@
+{
+  "name": "amdavad-diaries-evening",
+  "version": "6.0.0-alpha.1",
+  "private": true,
+  "scripts": {
+    "test": "node tests/physics.mjs && node tests/route.mjs",
+    "build": "node build.cjs",
+    "test:traffic": "node tests/traffic.mjs",
+    "test:ui": "node tests/ui.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "jsdom": "23.0.1",
+    "@napi-rs/canvas": "0.1.97"
+  }
+}

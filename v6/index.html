@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#142628" />
+    <title>Amdavad Diaries • An evening in the old city</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Ahmedabad street"></canvas>
+    <canvas id="hud" aria-hidden="true"></canvas>
+    <div id="touch" hidden>
+      <div class="top">
+        <button data-control="map">Map</button
+        ><button data-control="pause" aria-label="Pause">Ⅱ</button>
+      </div>
+      <div id="stick" data-control="stick" aria-label="Move or steer">
+        <div id="knob"></div>
+      </div>
+      <div class="buttons">
+        <div>
+          <button data-control="camera">View</button
+          ><button data-control="guide" class="driving">Assist</button
+          ><button data-control="horn" class="driving">Horn</button>
+        </div>
+        <div>
+          <button data-control="ride" id="ride">Ride</button
+          ><button data-control="use" class="walking">Talk</button
+          ><button data-control="jump" id="jump">Jump</button>
+        </div>
+        <div class="driving pedals">
+          <button data-control="down">Brake</button
+          ><button data-control="up">Go</button>
+        </div>
+      </div>
+    </div>
+    <div id="panel" hidden><section id="sheet"></section></div>
+    <div id="loader">
+      <div class="kite"></div>
+      <small>અમદાવાદ &nbsp; • &nbsp; V6</small>
+      <h1>Amdavad <i>Diaries</i></h1>
+      <span id="progress">Opening the Riverfront…</span>
+    </div>
+    <a id="credit" href="../dist/MAP-LICENSE.txt" target="_blank" rel="noopener"
+      >© OpenStreetMap contributors</a
+    >
+    <script type="module" src="./src/main.mjs"></script>
+  </body>
+</html>

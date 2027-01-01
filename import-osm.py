@@ -1,10 +1,10 @@
 """One-time source conversion. OSM extract distributed under ODbL 1.0."""
 import math,json,xml.etree.ElementTree as E
-r=E.parse('osm-raw.xml').getroot()
+r=E.parse('dist/map-source.osm').getroot()
 lat0,lon0=23.0164,72.57556
 scaleX=111320*math.cos(math.radians(lat0));scaleZ=111320
 nodes={n.get('id'):[round((float(n.get('lon'))-lon0)*scaleX,2),round((lat0-float(n.get('lat')))*scaleZ,2)] for n in r.findall('node')}
-bounds=[(72.5710-lon0)*scaleX,(lat0-23.0206)*scaleZ,(72.5798-lon0)*scaleX,(lat0-23.0128)*scaleZ]; xmin,zmin,xmax,zmax=bounds
+bounds=[(72.5645-lon0)*scaleX,(lat0-23.0250)*scaleZ,(72.5860-lon0)*scaleX,(lat0-23.0080)*scaleZ]; xmin,zmin,xmax,zmax=bounds
 def clip_poly(points):
     p=points[:]
     for axis,lim,greater in [(0,xmin,True),(0,xmax,False),(1,zmin,True),(1,zmax,False)]:
@@ -48,7 +48,7 @@ for w in r.findall('way'):
     if len(p)<2:continue
     if 'highway' in t:
         for path in clip_line(p):
-            rec={'id':w.get('id'),'type':t['highway'],'name':name,'oneway':t.get('oneway',''),'path':path}
+            rec={'id':w.get('id'),'type':t['highway'],'name':name,'bridge':t.get('bridge',''),'oneway':t.get('oneway',''),'path':path}
             if w.get('id')=='1054164725':bridge=rec
             else:roads.append(rec)
     if t.get('natural')=='water':

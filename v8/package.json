@@ -1,0 +1,16 @@
+{
+  "name": "amdavad-diaries-evening",
+  "version": "8.0.0-alpha.1",
+  "private": true,
+  "scripts": {
+    "test": "node ../v7/tests/characters.mjs && node tests/vehicles.mjs && node tests/route.mjs",
+    "build": "node build.cjs",
+    "test:traffic": "node tests/traffic.mjs",
+    "test:ui": "node tests/ui.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "jsdom": "23.0.1",
+    "@napi-rs/canvas": "0.1.97"
+  }
+}

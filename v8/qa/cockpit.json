@@ -1,0 +1,16 @@
+{
+  "version": 8,
+  "cockpit": true,
+  "setupMs": 3615.342755,
+  "firstFrameMs": 1567.5625699999996,
+  "frames": 60,
+  "width": 960,
+  "height": 540,
+  "p50Ms": 34.02773400000024,
+  "p95Ms": 54.13551499999994,
+  "fps": 26.37440755459524,
+  "calls": 289,
+  "triangles": 149771,
+  "glError": 0,
+  "rssMiB": 1026.32421875
+}
