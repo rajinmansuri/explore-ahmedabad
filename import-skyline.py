@@ -1,6 +1,6 @@
 """OSM background art extraction; playable district remains unchanged."""
 import math,json,xml.etree.ElementTree as E
-r=E.parse('osm-skyline.xml').getroot();m=json.load(open('dist/map.json'));lat0,lon0=m['origin'];sx=111320*math.cos(math.radians(lat0));sz=111320
+r=E.parse('dist/map-source.osm').getroot();m=json.load(open('dist/map.json'));lat0,lon0=m['origin'];sx=111320*math.cos(math.radians(lat0));sz=111320
 nodes={n.get('id'):[round((float(n.get('lon'))-lon0)*sx,2),round((lat0-float(n.get('lat')))*sz,2)] for n in r.findall('node')}
 xmin,zmin,xmax,zmax=m['bounds'];bg=[(72.5645-lon0)*sx,(lat0-23.0250)*sz,(72.5860-lon0)*sx,(lat0-23.0080)*sz]
 def clip_poly(points):

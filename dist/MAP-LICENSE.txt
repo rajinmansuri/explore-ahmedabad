@@ -1,6 +1,6 @@
 Map data: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright.
-Map extract: 2026-12-31, bbox 72.5710,23.0128,72.5798,23.0206, fetched via the OSM map API.
+Map extract: 2026-12-31, bbox 72.5645,23.0080,72.5860,23.0250, fetched via the OSM map API.
 Original source: map-source.osm; derived clipped and projected data: map.json.
 The geographic database and derived map data are available under the Open Database License 1.0 (ODbL): https://opendatacommons.org/licenses/odbl/1-0/.
 Buildings, materials, vehicle models, bridge artwork and textures are original procedural visual interpretations, not surveyed or photogrammetric replicas.
-Background-only map extract bbox 72.5645,23.0080,72.5860,23.0250: skyline-source.osm, derivative skyline.json, both ODbL 1.0. This background does not extend the playable bounds.
+The skyline and playable streets use the same extract in this release.
